@@ -1,0 +1,114 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #20242c;
+  background: #dfe3e8;
+  font-synthesis: none;
+  --blue: #1769e0;
+  --blue-dark: #0d56be;
+  --border: #d8dce3;
+  --muted: #667085;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 760px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button, input { font: inherit; }
+button { color: inherit; }
+
+.app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 62px 116px minmax(0, 1fr) 34px;
+  background: #f7f8fa;
+}
+
+.titlebar {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, .96);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; }
+.brand-mark { width: 29px; height: 29px; position: relative; display: inline-block; transform: rotate(-10deg); }
+.brand-mark::before { content: ""; position: absolute; inset: 5px 2px 2px 6px; border-radius: 50% 45% 50% 48%; background: #ffd45c; box-shadow: inset -5px -5px 0 #f4ad32; }
+.brand-mark i { position: absolute; width: 6px; height: 6px; border-radius: 50%; z-index: 1; }
+.brand-mark i:nth-child(1) { background: #ef5b5b; left: 7px; top: 10px; }
+.brand-mark i:nth-child(2) { background: #4aa96c; left: 13px; top: 7px; }
+.brand-mark i:nth-child(3) { background: #2979e7; left: 18px; top: 12px; }
+
+.history-controls { display: flex; gap: 5px; }
+.icon-button { width: 38px; height: 38px; border: 0; border-radius: 8px; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
+.icon-button:hover:not(:disabled) { background: #f0f2f5; }
+.icon-button:disabled { color: #b8bec8; cursor: default; }
+.document-actions { justify-self: end; display: flex; gap: 10px; }
+.button { height: 38px; padding: 0 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); }
+.button-secondary { background: #fff; }
+.button-secondary:hover { background: #f7f8fa; }
+.button-primary { border-color: var(--blue); color: white; background: var(--blue); display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 1px 2px rgba(16, 24, 40, .12); }
+.button-primary:hover { background: var(--blue-dark); }
+
+.toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  padding: 12px 20px 10px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tool-group { display: flex; align-items: center; }
+.tool-picker { gap: 4px; }
+.tool-button { width: 66px; height: 88px; border: 1px solid transparent; border-radius: 8px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 11px; color: #4f5663; cursor: pointer; }
+.tool-button:hover { background: #f4f6f8; }
+.tool-button.active { color: #0f5cc5; border-color: #b9d5fa; background: #eaf3ff; }
+.tool-icon { height: 28px; display: grid; place-items: center; font-size: 27px; font-family: Georgia, serif; color: #252a32; }
+.tool-button.active .tool-icon { color: #0f5cc5; }
+.brush-icon { font-size: 22px; text-shadow: 5px 5px 0 currentColor; transform: scale(.7); }
+.line-icon { font-size: 32px; font-weight: 300; }
+.shape-icon { width: 28px; height: 23px; border: 2px solid currentColor; color: #252a32; }
+.ellipse-icon { border-radius: 50%; }
+.tool-button.active .shape-icon { color: #0f5cc5; }
+.separator { width: 1px; flex: 0 0 1px; background: #e5e7eb; margin: 5px 0; }
+
+.size-control { width: 150px; flex-direction: column; justify-content: center; align-items: stretch; gap: 8px; }
+.size-control label { font-size: 11px; color: var(--muted); }
+.size-control output { font-size: 11px; color: #4c5564; align-self: center; }
+input[type="range"] { accent-color: var(--blue); cursor: pointer; }
+
+.color-section { display: flex; align-items: center; gap: 15px; min-width: 420px; }
+.active-colors { width: 52px; height: 54px; position: relative; flex: 0 0 auto; }
+.color-backdrop { position: absolute; width: 31px; height: 31px; right: 2px; bottom: 2px; background: white; border: 1px solid #9ba2ad; border-radius: 4px; }
+.current-color { position: absolute; width: 35px; height: 35px; left: 2px; top: 2px; background: #1f2937; border: 3px solid white; outline: 1px solid #78818f; border-radius: 5px; cursor: pointer; }
+#colorPicker { width: 1px; height: 1px; position: absolute; opacity: 0; pointer-events: none; }
+.palette { display: grid; grid-template-columns: repeat(10, 25px); grid-template-rows: repeat(2, 25px); gap: 6px; }
+.swatch { width: 25px; height: 25px; padding: 0; border: 2px solid #fff; outline: 1px solid #ccd0d6; border-radius: 50%; cursor: pointer; transition: transform .12s; }
+.swatch:hover { transform: scale(1.15); }
+.swatch.selected { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+.workspace { min-height: 0; padding: 28px 36px 42px; overflow: auto; background-color: #e8ebef; background-image: linear-gradient(45deg, rgba(255,255,255,.25) 25%, transparent 25%), linear-gradient(-45deg, rgba(255,255,255,.25) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255,255,255,.25) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.25) 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }
+.canvas-frame { width: min(1400px, 100%); min-width: 680px; margin: 0 auto; line-height: 0; background: white; box-shadow: 0 8px 26px rgba(32, 41, 54, .18), 0 0 0 1px rgba(80, 88, 101, .12); transform-origin: top center; }
+#paintCanvas { display: block; width: 100%; height: auto; background: #fff; cursor: crosshair; touch-action: none; }
+
+.statusbar { display: flex; align-items: center; gap: 22px; padding: 0 18px; border-top: 1px solid var(--border); background: white; color: #667085; font-size: 11px; }
+.status-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.status-hint { margin: 0 auto; color: #8a929e; }
+.zoom-control { gap: 8px; }
+.zoom-control input { width: 92px; }
+.zoom-control output { width: 38px; text-align: right; }
+
+@media (max-width: 1000px) {
+  .toolbar { gap: 10px; padding-left: 12px; }
+  .tool-button { width: 58px; }
+  .status-hint { display: none; }
+}

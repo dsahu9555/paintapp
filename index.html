@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Canvas Paint</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="titlebar">
+        <div class="brand" aria-label="Canvas Paint">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Canvas Paint</span>
+        </div>
+
+        <nav class="history-controls" aria-label="History controls">
+          <button class="icon-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+          <button class="icon-button" id="redoButton" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+        </nav>
+
+        <div class="document-actions">
+          <button class="button button-secondary" id="clearButton">Clear canvas</button>
+          <button class="button button-primary" id="saveButton">
+            <span aria-hidden="true">↓</span> Save image
+          </button>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Paint tools">
+        <div class="tool-group tool-picker" aria-label="Drawing tools">
+          <button class="tool-button active" data-tool="pencil" title="Pencil (P)">
+            <span class="tool-icon">✎</span><span>Pencil</span>
+          </button>
+          <button class="tool-button" data-tool="brush" title="Brush (B)">
+            <span class="tool-icon brush-icon">●</span><span>Brush</span>
+          </button>
+          <button class="tool-button" data-tool="eraser" title="Eraser (E)">
+            <span class="tool-icon">▱</span><span>Eraser</span>
+          </button>
+          <button class="tool-button" data-tool="fill" title="Fill (F)">
+            <span class="tool-icon">◩</span><span>Fill</span>
+          </button>
+          <button class="tool-button" data-tool="line" title="Line (L)">
+            <span class="tool-icon line-icon">╱</span><span>Line</span>
+          </button>
+          <button class="tool-button" data-tool="rectangle" title="Rectangle (R)">
+            <span class="shape-icon rectangle-icon"></span><span>Rectangle</span>
+          </button>
+          <button class="tool-button" data-tool="ellipse" title="Ellipse (O)">
+            <span class="shape-icon ellipse-icon"></span><span>Ellipse</span>
+          </button>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="tool-group size-control">
+          <label for="sizeRange">Size</label>
+          <input id="sizeRange" type="range" min="1" max="40" value="4" />
+          <output id="sizeOutput" for="sizeRange">4 px</output>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="color-section">
+          <div class="active-colors" title="Active color">
+            <span class="color-backdrop"></span>
+            <button id="colorPickerButton" class="current-color" aria-label="Choose custom color"></button>
+            <input id="colorPicker" type="color" value="#1f2937" aria-label="Custom color" />
+          </div>
+          <div class="palette" id="palette" aria-label="Color palette"></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="paintCanvas" width="1400" height="800" aria-label="Drawing canvas"></canvas>
+        </div>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-item"><span class="status-dot"></span><span id="toolStatus">Pencil tool</span></div>
+        <div class="status-item coordinates"><span aria-hidden="true">⌖</span><span id="coordinates">0, 0 px</span></div>
+        <div class="status-hint">Hold Shift for perfect squares, circles, and straight angles</div>
+        <div class="status-item zoom-control">
+          <span aria-hidden="true">−</span>
+          <input id="zoomRange" type="range" min="50" max="140" value="100" aria-label="Zoom" />
+          <span aria-hidden="true">＋</span>
+          <output id="zoomOutput">100%</output>
+        </div>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
