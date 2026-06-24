@@ -16,19 +16,20 @@
         </div>
 
         <nav class="history-controls" aria-label="History controls">
-          <button class="icon-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
-          <button class="icon-button" id="redoButton" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+          <button class="icon-button" id="undoButton" title="Undo (⌘Z)" aria-label="Undo"><span class="history-icon">↶</span><span>Undo</span></button>
+          <button class="icon-button" id="redoButton" title="Redo (⇧⌘Z)" aria-label="Redo"><span class="history-icon">↷</span><span>Redo</span></button>
         </nav>
 
         <div class="document-actions">
-          <button class="button button-secondary" id="clearButton">Clear canvas</button>
+          <button class="button button-secondary" id="clearButton">New canvas</button>
           <button class="button button-primary" id="saveButton">
-            <span aria-hidden="true">↓</span> Save image
+            <span aria-hidden="true">⇩</span> Export
           </button>
         </div>
       </header>
 
       <section class="toolbar" aria-label="Paint tools">
+        <div class="toolbar-label">Tools</div>
         <div class="tool-group tool-picker" aria-label="Drawing tools">
           <button class="tool-button active" data-tool="pencil" title="Pencil (P)">
             <span class="tool-icon">✎</span><span>Pencil</span>
